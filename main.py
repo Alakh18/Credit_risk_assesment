@@ -5,6 +5,9 @@ import joblib
 from contextlib import asynccontextmanager
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+STATIC_DIR = Path(__file__).parent / "static"
 
 ml_model = {} #{"model":"credit_risk_model.pkl"}
 
@@ -20,6 +23,13 @@ async def lifespan(app: FastAPI):
     ml_model.clear()
 
 app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 #The only columns that user will see and provide inputs.
@@ -53,3 +63,11 @@ def predict(data : LoanApplication):
         "Result": "High Risk" if prediction == 1 else "Low Risk"
     }
 
+
+@app.get('/health')
+def health():
+    return {"status": "ok"}
+
+
+# Must stay LAST so it doesn't shadow the API routes above.
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
