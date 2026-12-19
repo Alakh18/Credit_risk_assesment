@@ -31,6 +31,42 @@ function countUp(el, to) {
   })(t0);
 }
 
+const META = {
+  person_age: ["Age", (v) => `${v} yrs`],
+  person_income: ["Annual income", (v) => Number(v).toLocaleString()],
+  person_home_ownership: ["Home ownership", (v) => v],
+  person_emp_length: ["Years employed", (v) => `${v} yrs`],
+  loan_intent: ["Loan purpose", (v) => v.replace(/_/g, " ").toLowerCase()],
+  loan_grade: ["Loan grade", (v) => v],
+  loan_amnt: ["Loan amount", (v) => Number(v).toLocaleString()],
+  loan_int_rate: ["Interest rate", (v) => `${v}%`],
+  loan_percent_income: ["Loan share of income", (v) => `${Math.round(v * 100)}%`],
+  cb_person_default_on_file: ["Previous default", (v) => (v === "Y" ? "Yes" : "No")],
+  cb_person_cred_hist_length: ["Credit history", (v) => `${v} yrs`],
+};
+
+function showWhy(ex) {
+  const box = $("#why"), list = $("#bars");
+  if (!ex || !ex.factors || !ex.factors.length) { box.hidden = true; return; }
+  const f = ex.factors, max = Math.max(...f.map((x) => Math.abs(x.shap)));
+  const name = (x) => META[x.feature][0].toLowerCase();
+  const up = f.filter((x) => x.shap > 0).slice(0, 2), dn = f.filter((x) => x.shap < 0).slice(0, 2);
+  const join = (a) => a.map((x) => `<b>${name(x)}</b>`).join(" and ");
+  $("#whyLead").innerHTML =
+    (up.length ? `Risk is pushed up mainly by ${join(up)}. ` : "Nothing in this file pushes the risk up. ") +
+    (dn.length ? `It is held down by ${join(dn)}.` : "Nothing here pulls it down.");
+  list.innerHTML = f.map((x) => {
+    const [label, fmt] = META[x.feature];
+    return `<li><span class="nm">${label}<small>${fmt(x.value)}</small></span>
+      <span class="tr"><i class="bar ${x.shap > 0 ? "up" : "dn"}" data-w="${(Math.abs(x.shap) / max) * 50}"></i></span>
+      <span class="pc">${x.share}%</span></li>`;
+  }).join("");
+  box.hidden = false;
+  void box.offsetWidth;
+  list.querySelectorAll(".bar").forEach((b, i) => setTimeout(() => (b.style.width = b.dataset.w + "%"), 900 + i * 90));
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 2400);
+}
+
 function validate() {
   let ok = true;
   [...form.elements].forEach((el) => {
@@ -58,6 +94,7 @@ function showResult(d) {
     ? `Probability is above the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as high risk.`
     : `Probability is below the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as low risk.`;
   if (window.matchMedia("(max-width:860px)").matches) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  showWhy(d.explanation);
 }
 
 form.addEventListener("submit", async (e) => {

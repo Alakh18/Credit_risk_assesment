@@ -13,7 +13,6 @@
 <div class="coins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <header class="top">
   <h1>Will this loan be repaid?</h1>
-  <p>Fill in the applicant's details. The model returns a default probability and a clear low or high risk verdict.</p>
 </header>
 
 <main class="layout">
@@ -82,7 +81,12 @@
     <p id="note" class="note">Submit the form and the needle will settle on the model's estimate. The thin mark on the dial is the model's decision threshold.</p>
   </section>
 </main>
-<footer>Model output is a statistical estimate, not a lending decision.</footer>
+<section class="card why" id="why" hidden>
+  <div class="head"><h2>Why this result</h2><p class="legend"><span class="dn">lowers risk</span><span class="up">raises risk</span></p></div>
+  <p id="whyLead" class="lead"></p>
+  <ol id="bars" class="bars"></ol>
+  <p class="foot">Bars show each input's SHAP contribution as a share of total influence. They explain the underlying XGBoost model before probability calibration.</p>
+</section>
 <script src="/app.js"></script>
 </body>
 </html>

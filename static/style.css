@@ -64,3 +64,22 @@ footer{max-width:1080px;margin:32px auto 0;color:var(--mute);font-size:.82rem}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.result{position:static}}
 @media(max-width:480px){fieldset{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+/* SHAP explanation card */
+.why{max-width:1080px;margin:24px auto 0}
+.why:not([hidden]){animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.legend{display:flex;gap:18px;font-size:.82rem;font-weight:500}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--ok)}
+.legend .up::before{background:var(--bad)}
+.lead{color:var(--mute);margin:4px 0 18px;max-width:70ch}
+.lead b{color:var(--ink)}
+.bars{list-style:none;padding:0;display:grid;gap:10px}
+.bars li{display:grid;grid-template-columns:190px 1fr 56px;gap:14px;align-items:center;font-size:.92rem}
+.bars .nm{line-height:1.25}.bars .nm small{display:block;color:var(--mute);font-size:.78rem}
+.bars .tr{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}
+.bars .bar{position:absolute;top:3px;bottom:3px;width:0;border-radius:6px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.bars .bar.up{left:50%;background:var(--bad);border-radius:0 6px 6px 0}
+.bars .bar.dn{right:50%;background:var(--ok);border-radius:6px 0 0 6px}
+.bars .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.foot{margin-top:18px;color:var(--mute);font-size:.8rem}
+@media(max-width:600px){.bars li{grid-template-columns:1fr 56px}.bars .tr{grid-column:1/-1;grid-row:2}.legend{display:none}}

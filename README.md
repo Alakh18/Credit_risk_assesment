@@ -5,7 +5,8 @@ FastAPI service that serves a credit-risk model, plus a single-page frontend (HT
 ## Project layout
 ```
 main.py                 FastAPI app (API + static frontend)
-credit_risk_model.pkl   trained model (commit it!)
+credit_risk_model.pkl   calibrated model, gives the probability (commit it!)
+xgb_pipeline.pkl        uncalibrated XGBoost pipeline, used for SHAP (commit it!)
 best_threshold.pkl      decision threshold (commit it!)
 static/                 index.html, style.css, app.js
 requirements.txt
@@ -35,6 +36,10 @@ Open http://localhost:8000 (API docs at `/docs`).
 3. Pin `scikit-learn` in `requirements.txt` to the training version, or the model may fail to load.
 
 The free tier sleeps when idle, so the first request can take around 30-50 seconds.
+
+## Explainability (SHAP)
+`/predict` also returns `explanation.factors`: one SHAP contribution per input (one-hot columns are summed back to the original field),
+sorted by influence. `shap > 0` raises default risk, `< 0` lowers it. If `xgb_pipeline.pkl` is missing the API still works and the explanation panel is hidden.
 
 ## Notes
 - `loan_percent_income` is computed in the browser as loan amount / income.
