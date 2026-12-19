@@ -91,8 +91,8 @@ function showResult(d) {
   countUp($("#pct"), p * 100);
   $("#verdict").textContent = d.Result;
   $("#note").textContent = high
-    ? `Probability is above the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as high risk.`
-    : `Probability is below the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as low risk.`;
+   ? `Probability is above the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as high risk.`
+   : `Probability is below the model's ${(d.threshold * 100).toFixed(1)}% threshold, so this loan is flagged as low risk.`;
   if (window.matchMedia("(max-width:860px)").matches) card.scrollIntoView({ behavior: "smooth", block: "center" });
   showWhy(d.explanation);
 }
